@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Expense Manager</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8fafc;
+            color: #111827;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            padding: 20px 7%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: white;
+
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #374151;
+            padding: 9px 15px;
+            border-radius: 7px;
+        }
+
+        .nav-links a:hover {
+            background: #f3f4f6;
+        }
+
+        .login-btn {
+            border: 1px solid #2563eb;
+            color: #2563eb !important;
+        }
+
+        .register-btn {
+            background: #2563eb;
+            color: white !important;
+        }
+
+        .register-btn:hover {
+            background: #1d4ed8 !important;
+        }
+
+
+        /* HERO */
+
+        .hero {
+            min-height: 620px;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            align-items: center;
+
+            gap: 60px;
+
+            padding: 70px 7%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eff6ff,
+                    #ffffff
+                );
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .badge {
+            display: inline-block;
+
+            padding: 8px 14px;
+
+            background: #dbeafe;
+            color: #1d4ed8;
+
+            border-radius: 20px;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            line-height: 1.08;
+
+            margin-bottom: 22px;
+
+            color: #111827;
+        }
+
+        .hero h1 span {
+            color: #2563eb;
+        }
+
+        .hero p {
+            font-size: 19px;
+            line-height: 1.7;
+
+            color: #6b7280;
+
+            margin-bottom: 30px;
+
+            max-width: 580px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+
+            flex-wrap: wrap;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            display: inline-block;
+
+            padding: 14px 23px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            transition: 0.2s;
+        }
+
+        .primary-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            background: white;
+            color: #2563eb;
+
+            border: 1px solid #2563eb;
+        }
+
+        .secondary-btn:hover {
+            background: #eff6ff;
+        }
+
+
+        /* DASHBOARD PREVIEW */
+
+        .preview {
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 22px;
+
+            box-shadow:
+                0 25px 60px rgba(37, 99, 235, 0.15);
+
+            border: 1px solid #e5e7eb;
+        }
+
+        .preview-top {
+            display: flex;
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 20px;
+        }
+
+        .preview-title {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .preview-dot {
+            width: 10px;
+            height: 10px;
+
+            background: #22c55e;
+
+            border-radius: 50%;
+        }
+
+        .money-card {
+            background: #2563eb;
+            color: white;
+
+            border-radius: 13px;
+
+            padding: 22px;
+
+            margin-bottom: 18px;
+        }
+
+        .money-card small {
+            opacity: 0.85;
+        }
+
+        .money-card h2 {
+            font-size: 32px;
+            margin-top: 8px;
+        }
+
+        .preview-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 12px;
+        }
+
+        .small-card {
+            padding: 17px;
+
+            background: #f9fafb;
+
+            border-radius: 10px;
+
+            border: 1px solid #e5e7eb;
+        }
+
+        .small-card small {
+            color: #6b7280;
+        }
+
+        .small-card strong {
+            display: block;
+
+            font-size: 20px;
+
+            margin-top: 7px;
+        }
+
+        .chart {
+            height: 90px;
+
+            display: flex;
+
+            align-items: end;
+
+            gap: 8px;
+
+            margin-top: 18px;
+        }
+
+        .bar {
+            flex: 1;
+
+            background: #60a5fa;
+
+            border-radius: 5px 5px 0 0;
+        }
+
+
+        /* FEATURES */
+
+        .features {
+            padding: 80px 7%;
+
+            background: white;
+
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 35px;
+
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #6b7280;
+
+            max-width: 650px;
+
+            margin: 0 auto 45px;
+
+            line-height: 1.6;
+        }
+
+        .feature-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+        .feature {
+            padding: 28px 22px;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 13px;
+
+            background: #ffffff;
+
+            transition: 0.2s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 12px 30px rgba(0,0,0,0.07);
+        }
+
+        .feature-icon {
+            font-size: 34px;
+
+            margin-bottom: 16px;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #6b7280;
+
+            line-height: 1.5;
+
+            font-size: 14px;
+        }
+
+
+        /* HOW IT WORKS */
+
+        .how {
+            padding: 80px 7%;
+
+            background: #f8fafc;
+
+            text-align: center;
+        }
+
+        .steps {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+
+            max-width: 950px;
+
+            margin: 45px auto 0;
+        }
+
+        .step {
+            position: relative;
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            border: 1px solid #e5e7eb;
+        }
+
+        .number {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 17px;
+
+            border-radius: 50%;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-weight: bold;
+        }
+
+        .step h3 {
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #6b7280;
+
+            line-height: 1.5;
+        }
+
+
+        /* CTA */
+
+        .cta {
+            padding: 75px 7%;
+
+            text-align: center;
+
+            background: #1e3a8a;
+
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 38px;
+
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #dbeafe;
+
+            margin-bottom: 28px;
+        }
+
+        .cta a {
+            display: inline-block;
+
+            padding: 14px 25px;
+
+            background: white;
+
+            color: #1d4ed8;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            padding: 25px 7%;
+
+            background: #111827;
+
+            color: #9ca3af;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+
+                text-align: center;
+            }
+
+            .hero-content {
+                margin: auto;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+            .hero {
+                padding-top: 50px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .feature-grid,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .preview {
+                margin-top: 20px;
+            }
+
+            footer {
+                flex-direction: column;
+
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="logo">
+        💰 Smart Expense Manager
+    </div>
+
+    <nav class="nav-links">
+
+        <a href="#features">
+            Features
+        </a>
+
+        <a href="#how">
+            How It Works
+        </a>
+
+        <a
+            href="{{ url_for('login') }}"
+            class="login-btn">
+            Login
+        </a>
+
+        <a
+            href="{{ url_for('register') }}"
+            class="register-btn">
+            Get Started
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            💡 Simple. Smart. Personal.
+        </div>
+
+        <h1>
+            Take Control of
+            <span>Your Money.</span>
+        </h1>
+
+        <p>
+            Smart Expense Manager helps you track your daily
+            expenses, manage category budgets, understand your
+            spending habits, and make better financial decisions.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a
+                href="{{ url_for('register') }}"
+                class="primary-btn">
+                Get Started →
+            </a>
+
+            <a
+                href="{{ url_for('login') }}"
+                class="secondary-btn">
+                I already have an account
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- PRODUCT PREVIEW -->
+
+    <div class="preview">
+
+        <div class="preview-top">
+
+            <div class="preview-title">
+                Financial Overview
+            </div>
+
+            <div class="preview-dot"></div>
+
+        </div>
+
+
+        <div class="money-card">
+
+            <small>
+                Monthly Remaining
+            </small>
+
+            <h2>
+                ₹8,450
+            </h2>
+
+        </div>
+
+
+        <div class="preview-grid">
+
+            <div class="small-card">
+
+                <small>
+                    Total Spent
+                </small>
+
+                <strong>
+                    ₹6,550
+                </strong>
+
+            </div>
+
+
+            <div class="small-card">
+
+                <small>
+                    Budget
+                </small>
+
+                <strong>
+                    ₹15,000
+                </strong>
+
+            </div>
+
+
+            <div class="small-card">
+
+                <small>
+                    Expenses
+                </small>
+
+                <strong>
+                    24
+                </strong>
+
+            </div>
+
+
+            <div class="small-card">
+
+                <small>
+                    Categories
+                </small>
+
+                <strong>
+                    6
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="chart">
+
+            <div
+                class="bar"
+                style="height:45%">
+            </div>
+
+            <div
+                class="bar"
+                style="height:70%">
+            </div>
+
+            <div
+                class="bar"
+                style="height:55%">
+            </div>
+
+            <div
+                class="bar"
+                style="height:85%">
+            </div>
+
+            <div
+                class="bar"
+                style="height:60%">
+            </div>
+
+            <div
+                class="bar"
+                style="height:92%">
+            </div>
+
+            <div
+                class="bar"
+                style="height:72%">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section
+    class="features"
+    id="features">
+
+    <h2 class="section-title">
+        Everything You Need to Manage Your Money
+    </h2>
+
+    <p class="section-description">
+        Keep your financial information organized in one place
+        and understand exactly where your money is going.
+    </p>
+
+
+    <div class="feature-grid">
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                💳
+            </div>
+
+            <h3>
+                Track Expenses
+            </h3>
+
+            <p>
+                Record your daily expenses with categories,
+                descriptions, amounts, and dates.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                💰
+            </div>
+
+            <h3>
+                Set Budgets
+            </h3>
+
+            <p>
+                Create monthly budgets for categories such as
+                food, travel, shopping, and more.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                📊
+            </div>
+
+            <h3>
+                Analyze Spending
+            </h3>
+
+            <p>
+                Visualize your spending through category and
+                monthly analysis charts.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                🎯
+            </div>
+
+            <h3>
+                Stay on Track
+            </h3>
+
+            <p>
+                Compare your spending against your budgets and
+                know when you are approaching your limits.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section
+    class="how"
+    id="how">
+
+    <h2 class="section-title">
+        How It Works
+    </h2>
+
+    <p class="section-description">
+        Start managing your expenses in three simple steps.
+    </p>
+
+
+    <div class="steps">
+
+
+        <div class="step">
+
+            <div class="number">
+                1
+            </div>
+
+            <h3>
+                Create Your Account
+            </h3>
+
+            <p>
+                Register and create your personal expense
+                management account.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="number">
+                2
+            </div>
+
+            <h3>
+                Record & Budget
+            </h3>
+
+            <p>
+                Add your expenses and set monthly category
+                budgets.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="number">
+                3
+            </div>
+
+            <h3>
+                Understand Your Money
+            </h3>
+
+            <p>
+                Use the dashboard and charts to understand your
+                financial habits.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta">
+
+    <h2>
+        Ready to Take Control?
+    </h2>
+
+    <p>
+        Start tracking your expenses and managing your budget today.
+    </p>
+
+    <a href="{{ url_for('register') }}">
+        Create Your Free Account →
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div>
+        © 2026
+        <strong>
+            Smart Expense Manager
+        </strong>
+    </div>
+
+    <div>
+        Personal Finance Management
+    </div>
+
+</footer>
+
+
+</body>
+
+</html>

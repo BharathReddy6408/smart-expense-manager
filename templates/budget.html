@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Budget - Smart Expense Manager</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        nav {
+            background: #1f2937;
+            color: white;
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            background: #374151;
+            padding: 9px 14px;
+            border-radius: 7px;
+            margin-left: 8px;
+        }
+
+        nav a:hover {
+            background: #4b5563;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+
+            box-shadow:
+                0 2px 8px rgba(0,0,0,0.07);
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(3, 1fr) auto;
+
+            gap: 15px;
+            align-items: end;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px;
+
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+        }
+
+        button,
+        .btn {
+            border: none;
+            background: #2563eb;
+            color: white;
+
+            padding: 11px 17px;
+
+            border-radius: 7px;
+            cursor: pointer;
+
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover,
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .danger {
+            background: #dc2626;
+        }
+
+        .danger:hover {
+            background: #b91c1c;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+
+            border-bottom:
+                1px solid #e5e7eb;
+
+            text-align: left;
+        }
+
+        th {
+            background: #f9fafb;
+        }
+
+        .empty {
+            padding: 25px;
+            text-align: center;
+            color: #6b7280;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        @media (max-width: 800px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav a {
+                margin-left: 0;
+                margin-right: 5px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+    <h1>
+        💰 Smart Expense Manager
+    </h1>
+
+    <div>
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('add_expense') }}">
+            + Add Expense
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+
+    <!-- ADD BUDGET -->
+
+    <div class="box">
+
+        <h2>
+            💰 Add Budget
+        </h2>
+
+        <form
+            method="POST"
+            action="{{ url_for('budget') }}">
+
+            <div class="form-grid">
+
+
+                <div>
+
+                    <label for="category">
+                        Category
+                    </label>
+
+                    <input
+                        type="text"
+                        id="category"
+                        name="category"
+                        placeholder="Food, Travel, Shopping..."
+                        required>
+
+                </div>
+
+
+                <div>
+
+                    <label for="amount">
+                        Budget Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        name="amount"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="5000"
+                        required>
+
+                </div>
+
+
+                <div>
+
+                    <label for="month">
+                        Month
+                    </label>
+
+                    <input
+                        type="month"
+                        id="month"
+                        name="month"
+                        value="{{ current_month }}"
+                        required>
+
+                </div>
+
+
+                <div>
+
+                    <button type="submit">
+                        Add Budget
+                    </button>
+
+                </div>
+
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- BUDGET LIST -->
+
+    <div class="box">
+
+        <h2>
+            📋 Your Budgets
+        </h2>
+
+
+        {% if budgets %}
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Month
+                            </th>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Budget
+                            </th>
+
+                            <th>
+                                Spent
+                            </th>
+
+                            <th>
+                                Remaining
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                    {% for item in budgets %}
+
+                        <tr>
+
+                            <td>
+                                {{ item.month }}
+                            </td>
+
+                            <td>
+                                <strong>
+                                    {{ item.category }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                ₹{{ "%.2f"|format(item.amount) }}
+                            </td>
+
+                            <td>
+                                ₹{{ "%.2f"|format(item.spent) }}
+                            </td>
+
+                            <td>
+                                ₹{{ "%.2f"|format(item.remaining) }}
+                            </td>
+
+                            <td>
+                                {{ item.status }}
+                            </td>
+
+                            <td>
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for(
+                                        'delete_budget',
+                                        budget_id=item.id
+                                    ) }}"
+                                    onsubmit="return confirm(
+                                        'Delete this budget?'
+                                    );">
+
+                                    <button
+                                        type="submit"
+                                        class="danger">
+
+                                        Delete
+
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+        {% else %}
+
+            <div class="empty">
+
+                No budgets have been created yet.
+
+                <br><br>
+
+                Create your first budget above.
+
+            </div>
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

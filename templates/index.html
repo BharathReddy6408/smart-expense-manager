@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Expense Manager</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        .navbar {
+            background: #111827;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #2563eb;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.7;
+            color: #6b7280;
+        }
+
+        .buttons {
+            margin-top: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            margin: 8px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .secondary {
+            background: white;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+        }
+
+        .features {
+            padding: 50px 8%;
+            background: white;
+        }
+
+        .features h2 {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .feature {
+            padding: 25px;
+            border-radius: 12px;
+            background: #f9fafb;
+            text-align: center;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #111827;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav-links a {
+                margin: 0 7px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="brand">
+            💰 Smart Expense Manager
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/login">
+                Login
+            </a>
+
+            <a href="/register">
+                Register
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Manage Your
+                <span>Money Smarter</span>
+            </h1>
+
+            <p>
+                Track your daily expenses, manage budgets,
+                understand your spending habits and monitor
+                your financial progress from one simple dashboard.
+            </p>
+
+            <div class="buttons">
+
+                <a href="/register"
+                   class="btn primary">
+                    Get Started
+                </a>
+
+                <a href="/login"
+                   class="btn secondary">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="features">
+
+        <h2>
+            Everything You Need to Manage Expenses
+        </h2>
+
+        <div class="feature-grid">
+
+            <div class="feature">
+
+                <h3>
+                    💳 Expense Tracking
+                </h3>
+
+                <p>
+                    Add, edit and delete your daily
+                    expenses easily.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>
+                    💰 Budget Management
+                </h3>
+
+                <p>
+                    Set monthly category budgets and
+                    monitor your spending.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>
+                    📊 Spending Analysis
+                </h3>
+
+                <p>
+                    Understand where your money goes
+                    using category and monthly analysis.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>
+                    ⚠️ Budget Alerts
+                </h3>
+
+                <p>
+                    Get warnings when your spending
+                    approaches or exceeds your budget.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        Smart Expense Manager © 2026
+
+    </footer>
+
+</body>
+
+</html>
