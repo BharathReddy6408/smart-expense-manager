@@ -1,361 +1,169 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
 
-<head>
+{% block title %}Edit Transaction — Smart Expense Manager{% endblock %}
 
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Edit Expense - Smart Expense Manager</title>
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #1f2937;
-        }
-
-        .navbar {
-            background: #111827;
-            color: white;
-            padding: 18px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .brand {
-            font-size: 21px;
-            font-weight: bold;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-        }
-
-        .nav-links a:hover {
-            color: #93c5fd;
-        }
-
-        .container {
-            max-width: 700px;
-            margin: 50px auto;
-            padding: 0 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
-        }
-
-        h1 {
-            margin-top: 0;
-        }
-
-        .subtitle {
-            color: #6b7280;
-            margin-bottom: 25px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 7px;
-        }
-
-        input,
-        textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 15px;
-            font-family: inherit;
-        }
-
-        textarea {
-            min-height: 110px;
-            resize: vertical;
-        }
-
-        input:focus,
-        textarea:focus {
-            outline: none;
-            border-color: #2563eb;
-        }
-
-        .buttons {
-            display: flex;
-            gap: 12px;
-            margin-top: 25px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 18px;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: #2563eb;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #1d4ed8;
-        }
-
-        .btn-secondary {
-            background: #e5e7eb;
-            color: #111827;
-        }
-
-        .btn-danger {
-            background: #dc2626;
-            color: white;
-        }
-
-        .error {
-            background: #fee2e2;
-            color: #991b1b;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-
-        @media (max-width: 650px) {
-
-            .navbar {
-                flex-direction: column;
-                gap: 12px;
-            }
-
-            .nav-links a {
-                margin: 0 7px;
-            }
-
-            .container {
-                margin-top: 25px;
-                padding: 0 12px;
-            }
-
-            .buttons {
-                flex-direction: column;
-            }
-
-        }
-
-    </style>
-
-</head>
-
-
-<body>
-
-
-<nav class="navbar">
-
-    <div class="brand">
-        💰 Smart Expense Manager
+{% block content %}
+<div class="container" style="max-width: 620px; margin: 40px auto 50px;">
+  <div class="card" style="padding: 34px 28px;">
+    <div style="margin-bottom: 24px;">
+      <h2 style="font-size: 1.55rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">
+        ✏️ Edit Transaction
+      </h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem;">
+        Update the details of this transaction record.
+      </p>
     </div>
 
-    <div class="nav-links">
+    <form method="POST" action="{{ url_for('edit_expense', expense_id=expense.id) }}">
+      <!-- Transaction Type Switcher -->
+      <div class="form-group">
+        <label class="form-label">Transaction Type</label>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <label style="cursor: pointer;">
+            <input type="radio" name="type" value="expense" {% if expense.type != 'income' %}checked{% endif %} style="display: none;" id="typeExpense" onchange="updateTypeView()">
+            <div id="btnExpense" class="btn btn-secondary" style="width: 100%; {% if expense.type != 'income' %}border: 2px solid var(--danger); background: var(--danger-light); color: var(--danger-text);{% else %}border: 1px solid var(--border-color);{% endif %} font-weight: 700;">
+              💳 Expense (Outflow)
+            </div>
+          </label>
+          <label style="cursor: pointer;">
+            <input type="radio" name="type" value="income" {% if expense.type == 'income' %}checked{% endif %} style="display: none;" id="typeIncome" onchange="updateTypeView()">
+            <div id="btnIncome" class="btn btn-secondary" style="width: 100%; {% if expense.type == 'income' %}border: 2px solid var(--success); background: var(--success-light); color: var(--success-text);{% else %}border: 1px solid var(--border-color);{% endif %} font-weight: 700;">
+              💰 Income (Inflow)
+            </div>
+          </label>
+        </div>
+      </div>
 
-        <a href="/dashboard">
-            Dashboard
-        </a>
-
-        <a href="/add-expense">
-            Add Expense
-        </a>
-
-        <a href="/budget">
-            Manage Budget
-        </a>
-
-        <a href="/logout">
-            Logout
-        </a>
-
-    </div>
-
-</nav>
-
-
-<div class="container">
-
-    <div class="card">
-
-        <h1>
-            ✏️ Edit Expense
-        </h1>
-
-        <p class="subtitle">
-            Update the details of this expense.
-        </p>
-
-
-        {% if error %}
-
-        <div class="error">
-            {{ error }}
+      <!-- Date & Amount Row -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+        <div class="form-group">
+          <label for="date" class="form-label">Date</label>
+          <input
+            type="date"
+            id="date"
+            name="date"
+            class="form-control"
+            value="{{ expense.date }}"
+            required
+          >
         </div>
 
-        {% endif %}
+        <div class="form-group">
+          <label for="amount" class="form-label">Amount ({{ current_user.currency }})</label>
+          <input
+            type="number"
+            id="amount"
+            name="amount"
+            class="form-control"
+            value="{{ expense.amount }}"
+            min="0.01"
+            step="0.01"
+            required
+          >
+        </div>
+      </div>
 
+      <!-- Category & Payment Method Row -->
+      <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px;">
+        <div class="form-group">
+          <label for="category" class="form-label">Category</label>
+          <input
+            type="text"
+            id="category"
+            name="category"
+            class="form-control"
+            value="{{ expense.category }}"
+            list="categorySuggestions"
+            required
+          >
+          <datalist id="categorySuggestions">
+            {% for cat in user_categories %}
+              <option value="{{ cat }}">
+            {% endfor %}
+            <option value="Food">
+            <option value="Travel">
+            <option value="Transport">
+            <option value="Shopping">
+            <option value="Bills">
+            <option value="Entertainment">
+            <option value="Health">
+            <option value="Education">
+            <option value="Groceries">
+            <option value="Salary">
+            <option value="Investment">
+            <option value="Other">
+          </datalist>
+        </div>
 
-        <form
-            method="POST"
-            action="/edit-expense/{{ expense['id'] }}"
-        >
+        <div class="form-group">
+          <label for="payment_method" class="form-label">Payment Mode</label>
+          <select id="payment_method" name="payment_method" class="form-select">
+            <option value="UPI" {% if expense.payment_method == 'UPI' %}selected{% endif %}>UPI / QR</option>
+            <option value="Credit Card" {% if expense.payment_method == 'Credit Card' %}selected{% endif %}>Credit Card</option>
+            <option value="Debit Card" {% if expense.payment_method == 'Debit Card' %}selected{% endif %}>Debit Card</option>
+            <option value="Cash" {% if expense.payment_method == 'Cash' or not expense.payment_method %}selected{% endif %}>Cash</option>
+            <option value="Net Banking" {% if expense.payment_method == 'Net Banking' %}selected{% endif %}>Net Banking</option>
+            <option value="Other" {% if expense.payment_method == 'Other' %}selected{% endif %}>Other</option>
+          </select>
+        </div>
+      </div>
 
+      <!-- Description -->
+      <div class="form-group">
+        <label for="description" class="form-label">Description / Note</label>
+        <textarea
+          id="description"
+          name="description"
+          class="form-control"
+        >{{ expense.description or '' }}</textarea>
+      </div>
 
-            <!-- DATE -->
+      <!-- Actions -->
+      <div style="display: flex; gap: 12px; margin-top: 26px;">
+        <button type="submit" class="btn btn-primary" style="flex: 1; padding: 12px; font-size: 1rem;">
+          💾 Update Transaction
+        </button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary" style="padding: 12px 20px;">
+          Cancel
+        </a>
+      </div>
+    </form>
 
-            <div class="form-group">
-
-                <label for="date">
-                    Date
-                </label>
-
-                <input
-                    type="date"
-                    id="date"
-                    name="date"
-                    value="{{ expense['date'] }}"
-                    required
-                >
-
-            </div>
-
-
-            <!-- CATEGORY -->
-
-            <div class="form-group">
-
-                <label for="category">
-                    Category
-                </label>
-
-                <input
-                    type="text"
-                    id="category"
-                    name="category"
-                    value="{{ expense['category'] }}"
-                    placeholder="e.g. Food"
-                    required
-                >
-
-            </div>
-
-
-            <!-- AMOUNT -->
-
-            <div class="form-group">
-
-                <label for="amount">
-                    Amount (₹)
-                </label>
-
-                <input
-                    type="number"
-                    id="amount"
-                    name="amount"
-                    value="{{ expense['amount'] }}"
-                    min="0.01"
-                    step="0.01"
-                    required
-                >
-
-            </div>
-
-
-            <!-- DESCRIPTION -->
-
-            <div class="form-group">
-
-                <label for="description">
-                    Description
-                </label>
-
-                <textarea
-                    id="description"
-                    name="description"
-                    placeholder="Description"
-                >{{ expense['description'] }}</textarea>
-
-            </div>
-
-
-            <!-- BUTTONS -->
-
-            <div class="buttons">
-
-                <button
-                    type="submit"
-                    class="btn btn-primary"
-                >
-                    💾 Update Expense
-                </button>
-
-
-                <a
-                    href="/dashboard"
-                    class="btn btn-secondary"
-                >
-                    Cancel
-                </a>
-
-            </div>
-
-
-        </form>
-
-
-        <!-- DELETE -->
-
-        <form
-            method="POST"
-            action="/delete-expense/{{ expense['id'] }}"
-            onsubmit="return confirm('Are you sure you want to delete this expense?');"
-            style="margin-top: 15px;"
-        >
-
-            <button
-                type="submit"
-                class="btn btn-danger"
-            >
-                🗑️ Delete Expense
-            </button>
-
-        </form>
-
-
+    <!-- Separate Delete Form -->
+    <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-size: 0.88rem; color: var(--text-muted);">No longer need this record?</span>
+      <form method="POST" action="{{ url_for('delete_expense', expense_id=expense.id) }}" onsubmit="return confirm('Are you sure you want to permanently delete this transaction?');">
+        <button type="submit" class="btn btn-danger btn-sm">
+          🗑️ Delete Record
+        </button>
+      </form>
     </div>
-
+  </div>
 </div>
 
+<script>
+  function updateTypeView() {
+    const isExpense = document.getElementById('typeExpense').checked;
+    const btnExpense = document.getElementById('btnExpense');
+    const btnIncome = document.getElementById('btnIncome');
 
-</body>
+    if (isExpense) {
+      btnExpense.style.border = '2px solid var(--danger)';
+      btnExpense.style.background = 'var(--danger-light)';
+      btnExpense.style.color = 'var(--danger-text)';
 
-</html>
+      btnIncome.style.border = '1px solid var(--border-color)';
+      btnIncome.style.background = 'var(--bg-surface-subtle)';
+      btnIncome.style.color = 'var(--text-main)';
+    } else {
+      btnIncome.style.border = '2px solid var(--success)';
+      btnIncome.style.background = 'var(--success-light)';
+      btnIncome.style.color = 'var(--success-text)';
+
+      btnExpense.style.border = '1px solid var(--border-color)';
+      btnExpense.style.background = 'var(--bg-surface-subtle)';
+      btnExpense.style.color = 'var(--text-main)';
+    }
+  }
+</script>
+{% endblock %}

@@ -1,332 +1,110 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
+{% extends "base.html" %}
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+{% block title %}Smart Expense Manager — Modern Financial Dashboard{% endblock %}
 
-    <title>Smart Expense Manager</title>
+{% block content %}
+<div class="container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div>
+      <div class="hero-tag">✨ Complete Financial Clarity</div>
+      <h1 class="hero-title">
+        Take Control of Your <span class="brand-accent">Money Smarter</span>
+      </h1>
+      <p class="hero-desc">
+        Track expenses, monitor income streams, manage category budgets, and understand your real monthly cash flow with automated insights and projections.
+      </p>
+      <div class="hero-cta">
+        <a href="{{ url_for('register') }}" class="btn btn-primary" style="padding: 14px 28px; font-size: 1.05rem;">
+          Get Started Free →
+        </a>
+        <a href="{{ url_for('login') }}" class="btn btn-secondary" style="padding: 14px 24px; font-size: 1.05rem;">
+          Log In
+        </a>
+      </div>
+    </div>
 
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='css/style.css') }}"
-    >
-</head>
-
-<body>
-
-    <!-- Navigation -->
-    <nav class="navbar">
-
-        <div class="logo">
-            💰 Smart Expense Manager
+    <!-- Live Preview Card -->
+    <div class="card" style="padding: 28px; background: linear-gradient(145deg, var(--bg-surface) 0%, var(--bg-surface-subtle) 100%);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <div>
+          <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">PORTFOLIO SUMMARY</span>
+          <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--text-main);">Current Month Cash Flow</h3>
         </div>
+        <span class="badge badge-success">● Live Sync</span>
+      </div>
 
-        <div class="nav-links">
-
-            <a href="{{ url_for('login') }}">
-                Login
-            </a>
-
-            <a
-                href="{{ url_for('register') }}"
-                class="nav-button"
-            >
-                Get Started
-            </a>
-
+      <div class="kpi-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 16px;">
+        <div style="background: var(--bg-surface); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+          <small style="color: var(--text-muted); font-weight: 600;">Total Income</small>
+          <div style="font-size: 1.4rem; font-weight: 800; color: var(--success); margin-top: 4px;">+₹45,000.00</div>
         </div>
-
-    </nav>
-
-
-    <!-- Hero Section -->
-    <main>
-
-        <section class="hero">
-
-            <div class="hero-content">
-
-                <div class="badge">
-                    Personal Finance Made Simple
-                </div>
-
-                <h1>
-                    Take Control of
-                    <span>Your Expenses</span>
-                </h1>
-
-                <p>
-                    Track your spending, manage your budgets,
-                    and understand your financial habits with
-                    Smart Expense Manager.
-                </p>
-
-                <div class="hero-buttons">
-
-                    <a
-                        href="{{ url_for('register') }}"
-                        class="primary-button"
-                    >
-                        Get Started →
-                    </a>
-
-                    <a
-                        href="{{ url_for('login') }}"
-                        class="secondary-button"
-                    >
-                        Login
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- Dashboard Preview -->
-            <div class="dashboard-preview">
-
-                <div class="preview-header">
-
-                    <div>
-                        <small>Smart Expense Manager</small>
-
-                        <h3>
-                            Financial Overview
-                        </h3>
-                    </div>
-
-                    <div class="preview-icon">
-                        💰
-                    </div>
-
-                </div>
-
-
-                <div class="preview-cards">
-
-                    <div class="preview-card">
-
-                        <small>Total Spent</small>
-
-                        <strong>
-                            ₹12,450
-                        </strong>
-
-                    </div>
-
-
-                    <div class="preview-card">
-
-                        <small>Budget</small>
-
-                        <strong>
-                            ₹20,000
-                        </strong>
-
-                    </div>
-
-
-                    <div class="preview-card">
-
-                        <small>Remaining</small>
-
-                        <strong>
-                            ₹7,550
-                        </strong>
-
-                    </div>
-
-                </div>
-
-
-                <div class="chart-preview">
-
-                    <div class="chart-title">
-                        Monthly Spending
-                    </div>
-
-                    <div class="fake-chart">
-
-                        <div
-                            class="bar"
-                            style="height: 45%;"
-                        ></div>
-
-                        <div
-                            class="bar"
-                            style="height: 70%;"
-                        ></div>
-
-                        <div
-                            class="bar"
-                            style="height: 55%;"
-                        ></div>
-
-                        <div
-                            class="bar"
-                            style="height: 85%;"
-                        ></div>
-
-                        <div
-                            class="bar"
-                            style="height: 65%;"
-                        ></div>
-
-                        <div
-                            class="bar"
-                            style="height: 40%;"
-                        ></div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- Features -->
-        <section class="features-section">
-
-            <div class="section-heading">
-
-                <div class="badge">
-                    Everything You Need
-                </div>
-
-                <h2>
-                    Manage your money smarter
-                </h2>
-
-                <p>
-                    Simple tools to help you understand
-                    where your money goes.
-                </p>
-
-            </div>
-
-
-            <div class="features-grid">
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        💳
-                    </div>
-
-                    <h3>
-                        Track Expenses
-                    </h3>
-
-                    <p>
-                        Record your daily expenses with
-                        categories, descriptions, amounts,
-                        and dates.
-                    </p>
-
-                </div>
-
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        💰
-                    </div>
-
-                    <h3>
-                        Manage Budgets
-                    </h3>
-
-                    <p>
-                        Create category-based monthly
-                        budgets and monitor how much
-                        you have left.
-                    </p>
-
-                </div>
-
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        📊
-                    </div>
-
-                    <h3>
-                        Understand Spending
-                    </h3>
-
-                    <p>
-                        Analyze your spending by category
-                        and month through your dashboard.
-                    </p>
-
-                </div>
-
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        🔎
-                    </div>
-
-                    <h3>
-                        Filter & Analyze
-                    </h3>
-
-                    <p>
-                        Quickly filter your expenses by
-                        category or month.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- Call To Action -->
-        <section class="cta-section">
-
-            <h2>
-                Start managing your expenses today.
-            </h2>
-
-            <p>
-                Create your account and get a clearer
-                picture of your finances.
-            </p>
-
-            <a
-                href="{{ url_for('register') }}"
-                class="primary-button"
-            >
-                Create Free Account →
-            </a>
-
-        </section>
-
-    </main>
-
-
-    <!-- Footer -->
-    <footer>
-
-        <p>
-            © 2026 Smart Expense Manager
+        <div style="background: var(--bg-surface); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+          <small style="color: var(--text-muted); font-weight: 600;">Total Spent</small>
+          <div style="font-size: 1.4rem; font-weight: 800; color: var(--danger); margin-top: 4px;">-₹18,350.00</div>
+        </div>
+      </div>
+
+      <div style="background: var(--bg-surface); padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <span style="font-weight: 700; font-size: 0.9rem;">🍔 Food & Dining Budget</span>
+          <span style="font-size: 0.85rem; color: var(--warning-text); font-weight: 700;">72% Used</span>
+        </div>
+        <div class="progress-track" style="margin: 0 0 8px 0;">
+          <div class="progress-fill moderate" style="width: 72%;"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-muted);">
+          <span>Spent: ₹7,200.00</span>
+          <span>Remaining: ₹2,800.00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Highlights -->
+  <section style="margin: 60px 0;">
+    <div style="text-align: center; max-width: 650px; margin: 0 auto 40px;">
+      <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; color: var(--text-main);">
+        Engineered for Complete Financial Control
+      </h2>
+      <p style="color: var(--text-muted); font-size: 1.05rem;">
+        Everything you need to track spending, stay within budget limits, and forecast savings.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-box">
+        <div class="feature-icon-box">💳</div>
+        <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 8px;">Expenses & Income</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">
+          Record both outflows and inflows with tags, payment methods (UPI, Card, Cash), and instant categorization.
         </p>
+      </div>
 
-        <p>
-            Built with Python • Flask • SQLite
+      <div class="feature-box">
+        <div class="feature-icon-box">🎯</div>
+        <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 8px;">Dynamic Budgets</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">
+          Set monthly category limits and get visual warning alerts before you exceed your target spending.
         </p>
+      </div>
 
-    </footer>
+      <div class="feature-box">
+        <div class="feature-icon-box">📈</div>
+        <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 8px;">Smart Forecasts</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">
+          Our daily burn-rate engine projects your anticipated end-of-month spend based on your real-time pace.
+        </p>
+      </div>
 
-</body>
-</html>
+      <div class="feature-box">
+        <div class="feature-icon-box">💾</div>
+        <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 8px;">One-Click Export</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">
+          Download your complete financial records anytime in standardized CSV and JSON formats for taxes or backups.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

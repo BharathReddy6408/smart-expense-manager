@@ -1,889 +1,563 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
 
-    <title>Smart Expense Manager</title>
+{% block title %}Dashboard — Smart Expense Manager{% endblock %}
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% block content %}
+<div class="container" style="padding-top: 25px; padding-bottom: 50px;">
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f6f8;
-            color: #222;
-        }
-
-        nav {
-            background: #1f2937;
-            color: white;
-            padding: 18px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        nav h1 {
-            margin: 0;
-            font-size: 22px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 12px;
-            padding: 9px 14px;
-            border-radius: 7px;
-            background: #374151;
-        }
-
-        nav a:hover {
-            background: #4b5563;
-        }
-
-        .container {
-            width: 92%;
-            max-width: 1250px;
-            margin: 25px auto;
-        }
-
-        .welcome {
-            margin-bottom: 20px;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-
-        .card h3 {
-            margin: 0 0 10px;
-            font-size: 15px;
-            color: #6b7280;
-        }
-
-        .card .value {
-            font-size: 25px;
-            font-weight: bold;
-        }
-
-        .status {
-            padding: 16px;
-            background: white;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-
-        .filter-box,
-        .section {
-            background: white;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-        }
-
-        .filter-form {
-            display: grid;
-            grid-template-columns: 1fr 1fr auto auto;
-            gap: 12px;
-            align-items: end;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 6px;
-        }
-
-        select,
-        input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #d1d5db;
-            border-radius: 7px;
-        }
-
-        button,
-        .btn {
-            border: none;
-            background: #2563eb;
-            color: white;
-            padding: 10px 16px;
-            border-radius: 7px;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        button:hover,
-        .btn:hover {
-            background: #1d4ed8;
-        }
-
-        .danger {
-            background: #dc2626;
-        }
-
-        .danger:hover {
-            background: #b91c1c;
-        }
-
-        .success {
-            color: #15803d;
-        }
-
-        .warning {
-            color: #d97706;
-        }
-
-        .danger-text {
-            color: #dc2626;
-        }
-
-        .charts {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .chart-box {
-            height: 350px;
-        }
-
-        .table-wrapper {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th,
-        td {
-            padding: 12px;
-            border-bottom: 1px solid #e5e7eb;
-            text-align: left;
-        }
-
-        th {
-            background: #f9fafb;
-        }
-
-        .actions {
-            display: flex;
-            gap: 7px;
-            flex-wrap: wrap;
-        }
-
-        .empty {
-            padding: 25px;
-            text-align: center;
-            color: #6b7280;
-        }
-
-        @media (max-width: 1000px) {
-            .cards {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .charts {
-                grid-template-columns: 1fr;
-            }
-
-            .filter-form {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .cards {
-                grid-template-columns: 1fr;
-            }
-
-            nav {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            nav a {
-                margin-left: 0;
-                margin-right: 5px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<nav>
-    <h1>💰 Smart Expense Manager</h1>
-
+  <!-- Header & Quick Actions -->
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px;">
     <div>
-        <a href="{{ url_for('dashboard') }}">Dashboard</a>
-        <a href="{{ url_for('add_expense') }}">+ Add Expense</a>
-        <a href="{{ url_for('budget') }}">💰 Manage Budget</a>
-        <a href="{{ url_for('logout') }}">Logout</a>
+      <h1 style="font-size: 1.85rem; font-weight: 800; letter-spacing: -0.5px; color: var(--text-main);">
+        Welcome, {{ current_user.name }} 👋
+      </h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">
+        Real-time financial summary, budget tracking, and spending trends.
+      </p>
     </div>
-</nav>
 
-<div class="container">
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <a href="{{ url_for('add_expense') }}" class="btn btn-primary">
+        <span>➕</span> Add Transaction
+      </a>
+      <a href="{{ url_for('budget') }}" class="btn btn-secondary">
+        <span>🎯</span> Manage Budgets
+      </a>
+      <a href="{{ url_for('export_csv') }}" class="btn btn-outline" title="Export as CSV spreadsheet">
+        <span>📥</span> CSV
+      </a>
+      <a href="{{ url_for('export_json') }}" class="btn btn-outline" title="Export as JSON file">
+        <span>📄</span> JSON
+      </a>
+    </div>
+  </div>
 
-    <div class="welcome">
-        <h2>
-            Welcome, {{ user_name }}!
-        </h2>
+  <!-- KPI Cards Grid -->
+  <div class="kpi-grid">
+    <!-- Total Income -->
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span class="kpi-title">Total Income</span>
+        <div class="kpi-icon text-success" style="background: var(--success-light);">💰</div>
+      </div>
+      <div class="kpi-value text-success">
+        +{{ currency }}{{ "%.2f"|format(total_income) }}
+      </div>
+      <div class="kpi-footer">
+        <span>Recorded cash inflows</span>
+      </div>
+    </div>
 
-        <p>
-            Manage and understand your personal finances.
+    <!-- Total Spent -->
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span class="kpi-title">Total Spent</span>
+        <div class="kpi-icon text-danger" style="background: var(--danger-light);">💳</div>
+      </div>
+      <div class="kpi-value text-danger">
+        -{{ currency }}{{ "%.2f"|format(total_spent) }}
+      </div>
+      <div class="kpi-footer">
+        <span>Total expenditure</span>
+      </div>
+    </div>
+
+    <!-- Net Balance / Savings -->
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span class="kpi-title">Net Savings</span>
+        <div class="kpi-icon {% if net_balance >= 0 %}text-success{% else %}text-danger{% endif %}">
+          {% if net_balance >= 0 %}📈{% else %}📉{% endif %}
+        </div>
+      </div>
+      <div class="kpi-value {% if net_balance >= 0 %}text-success{% else %}text-danger{% endif %}">
+        {{ currency }}{{ "%.2f"|format(net_balance) }}
+      </div>
+      <div class="kpi-footer">
+        <span>Savings Rate: <strong>{{ savings_rate }}%</strong></span>
+      </div>
+    </div>
+
+    <!-- Active Monthly Budget -->
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span class="kpi-title">Monthly Budget</span>
+        <div class="kpi-icon text-primary" style="background: var(--primary-light);">🎯</div>
+      </div>
+      <div class="kpi-value">
+        {{ currency }}{{ "%.2f"|format(total_budget) }}
+      </div>
+      <div class="kpi-footer">
+        {% if remaining_budget >= 0 %}
+          <span class="text-success">Remaining: {{ currency }}{{ "%.2f"|format(remaining_budget) }}</span>
+        {% else %}
+          <span class="text-danger">Over by: {{ currency }}{{ "%.2f"|format(remaining_budget|abs) }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Total Transactions -->
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span class="kpi-title">Transactions</span>
+        <div class="kpi-icon">📝</div>
+      </div>
+      <div class="kpi-value">
+        {{ total_tx_count }}
+      </div>
+      <div class="kpi-footer">
+        <span>Across {{ active_cat_count }} categories</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Smart Insights & Forecast Banner -->
+  {% if smart_insights %}
+  <div class="insights-box">
+    <div class="insights-header">
+      <div class="insights-title">
+        <span>🤖</span>
+        <span>Smart Financial Insights & Alerts</span>
+      </div>
+      <small style="color: var(--text-muted); font-weight: 600;">Automated Analysis</small>
+    </div>
+
+    <div class="insights-grid">
+      {% for insight in smart_insights %}
+      <div class="insight-item">
+        <div class="insight-icon">{{ insight.icon }}</div>
+        <div class="insight-content">
+          <h4>{{ insight.title }}</h4>
+          <p>{{ insight.message }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Charts Row -->
+  <div class="charts-grid">
+    <!-- Spending by Category (Doughnut) -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3 class="chart-title">🏷️ Spending by Category</h3>
+        <span class="badge badge-neutral">Expenses</span>
+      </div>
+      <div class="chart-wrapper">
+        <canvas id="categoryChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Payment Methods Breakdown (Doughnut) -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3 class="chart-title">💳 Payment Method Distribution</h3>
+        <span class="badge badge-neutral">Modes</span>
+      </div>
+      <div class="chart-wrapper">
+        <canvas id="paymentChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monthly Inflow vs Outflow Trend -->
+  <div class="chart-card" style="margin-bottom: 24px;">
+    <div class="chart-header">
+      <div>
+        <h3 class="chart-title">📊 Cash Flow Trend (Monthly Inflow vs Outflow)</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">
+          Comparison of total monthly income vs spending
         </p>
+      </div>
+      <span class="badge badge-primary">Historical</span>
+    </div>
+    <div class="chart-wrapper" style="height: 310px;">
+      <canvas id="monthlyChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Category Budgets Health (Current / Selected Month) -->
+  <div class="card" style="margin-bottom: 24px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+      <div>
+        <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text-main);">
+          🎯 Budget Health & Utilization ({{ active_budget_month }})
+        </h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">
+          Monitor spending limits against actual outflows for this month.
+        </p>
+      </div>
+      <a href="{{ url_for('budget', month=active_budget_month) }}" class="btn btn-outline btn-sm">
+        + Adjust / Add Budgets
+      </a>
     </div>
 
-
-    <!-- SUMMARY CARDS -->
-
-    <div class="cards">
-
-        <div class="card">
-            <h3>Total Spent</h3>
-            <div class="value">
-                ₹{{ "%.2f"|format(total_spent) }}
+    {% if budget_analysis %}
+      <div class="budget-grid">
+        {% for b in budget_analysis %}
+        <div class="budget-card">
+          <div class="budget-card-header">
+            <div class="budget-category">
+              <span>{{ b.icon }}</span>
+              <span>{{ b.category }}</span>
             </div>
-        </div>
+            <span class="badge badge-{{ b.level }}">{{ b.badge }}</span>
+          </div>
 
-        <div class="card">
-            <h3>Total Budget</h3>
-            <div class="value">
-                ₹{{ "%.2f"|format(total_budget) }}
-            </div>
-        </div>
+          <div class="progress-track">
+            <div class="progress-fill {{ b.level }}" style="width: {{ b.percent }}%;"></div>
+          </div>
 
-        <div class="card">
-            <h3>Savings / Remaining</h3>
-            <div class="value">
-                ₹{{ "%.2f"|format(remaining_budget) }}
-            </div>
-        </div>
-
-        <div class="card">
-            <h3>Total Expenses</h3>
-            <div class="value">
-                {{ total_expenses }}
-            </div>
-        </div>
-
-        <div class="card">
-            <h3>Categories</h3>
-            <div class="value">
-                {{ category_count }}
-            </div>
-        </div>
-
-    </div>
-
-
-    <!-- BUDGET STATUS -->
-
-    <div class="status">
-
-        {% if total_budget == 0 %}
-
-            💰 No budget has been set yet.
-
-        {% elif remaining_budget > 0 %}
-
-            <span class="success">
-                ✅ You are within your budget.
-            </span>
-
-            <br>
-
+          <div class="budget-stats">
+            <span>Spent: {{ currency }}{{ "%.2f"|format(b.spent) }} / {{ currency }}{{ "%.2f"|format(b.budget) }}</span>
             <span>
-                You have spent
-                ₹{{ "%.2f"|format(total_spent) }}
-                out of
-                ₹{{ "%.2f"|format(total_budget) }}.
+              {% if b.remaining >= 0 %}
+                {{ "%.0f"|format(b.percent) }}% used
+              {% else %}
+                <strong class="text-danger">{{ currency }}{{ "%.2f"|format(b.remaining|abs) }} over!</strong>
+              {% endif %}
             </span>
-
-        {% elif remaining_budget == 0 %}
-
-            <span class="warning">
-                🟠 Budget fully used!
-            </span>
-
-            <br>
-
-            <span>
-                You have used your entire budget of
-                ₹{{ "%.2f"|format(total_budget) }}.
-            </span>
-
-        {% else %}
-
-            <span class="danger-text">
-                🔴 Budget exceeded!
-            </span>
-
-            <br>
-
-            <span>
-                You are over budget by
-                ₹{{ "%.2f"|format(remaining_budget|abs) }}.
-            </span>
-
-        {% endif %}
-
-    </div>
-
-
-    <!-- FILTER -->
-
-    <div class="filter-box">
-
-        <h2>🔎 Filter Expenses</h2>
-
-        <form method="GET"
-              action="{{ url_for('dashboard') }}"
-              class="filter-form">
-
-            <div>
-                <label for="category">
-                    Category
-                </label>
-
-                <select
-                    name="category"
-                    id="category">
-
-                    <option value="">
-                        All Categories
-                    </option>
-
-                    {% for category in categories %}
-
-                        <option
-                            value="{{ category }}"
-                            {% if selected_category == category %}
-                                selected
-                            {% endif %}
-                        >
-                            {{ category }}
-                        </option>
-
-                    {% endfor %}
-
-                </select>
-            </div>
-
-
-            <div>
-                <label for="month">
-                    Month
-                </label>
-
-                <select
-                    name="month"
-                    id="month">
-
-                    <option value="">
-                        All Months
-                    </option>
-
-                    {% for month in months %}
-
-                        <option
-                            value="{{ month }}"
-                            {% if selected_month == month %}
-                                selected
-                            {% endif %}
-                        >
-                            {{ month }}
-                        </option>
-
-                    {% endfor %}
-
-                </select>
-            </div>
-
-
-            <button type="submit">
-                Filter
-            </button>
-
-            <a
-                href="{{ url_for('dashboard') }}"
-                class="btn">
-                Clear
-            </a>
-
-        </form>
-
-    </div>
-
-
-    <!-- CATEGORY BUDGET ANALYSIS -->
-
-    <div class="section">
-
-        <h2>💰 Category Budget Analysis</h2>
-
-        {% if budget_analysis %}
-
-            <div class="table-wrapper">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Month</th>
-                            <th>Category</th>
-                            <th>Budget</th>
-                            <th>Spent</th>
-                            <th>Remaining</th>
-                            <th>Status</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                    {% for item in budget_analysis %}
-
-                        <tr>
-
-                            <td>
-                                {{ item.month }}
-                            </td>
-
-                            <td>
-                                <strong>
-                                    {{ item.category }}
-                                </strong>
-                            </td>
-
-                            <td>
-                                ₹{{ "%.2f"|format(item.budget) }}
-                            </td>
-
-                            <td>
-                                ₹{{ "%.2f"|format(item.spent) }}
-                            </td>
-
-                            <td>
-                                ₹{{ "%.2f"|format(item.remaining) }}
-                            </td>
-
-                            <td>
-                                {{ item.status }}
-                            </td>
-
-                        </tr>
-
-                    {% endfor %}
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        {% else %}
-
-            <div class="empty">
-
-                No budgets have been created yet.
-
-                <br><br>
-
-                <a
-                    href="{{ url_for('budget') }}"
-                    class="btn">
-                    Create a budget →
-                </a>
-
-            </div>
-
-        {% endif %}
-
-    </div>
-
-
-    <!-- CHARTS -->
-
-    <div class="charts">
-
-        <div class="section">
-
-            <h2>📊 Spending by Category</h2>
-
-            <div class="chart-box">
-
-                <canvas id="categoryChart"></canvas>
-
-            </div>
-
+          </div>
         </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 30px; color: var(--text-muted);">
+        <p style="margin-bottom: 12px;">No budgets configured for {{ active_budget_month }}.</p>
+        <a href="{{ url_for('budget', month=active_budget_month) }}" class="btn btn-primary btn-sm">
+          Set up your first category budget →
+        </a>
+      </div>
+    {% endif %}
+  </div>
 
+  <!-- Synchronized Filter Toolbar -->
+  <div class="filter-bar">
+    <form method="GET" action="{{ url_for('dashboard') }}" class="filter-grid">
+      <!-- Search -->
+      <div>
+        <label for="q" class="form-label">Search</label>
+        <input
+          type="text"
+          id="q"
+          name="q"
+          class="form-control"
+          placeholder="Keywords..."
+          value="{{ search_query }}"
+        >
+      </div>
 
-        <div class="section">
+      <!-- Month Filter -->
+      <div>
+        <label for="month" class="form-label">Month</label>
+        <select id="month" name="month" class="form-select">
+          <option value="">All Months</option>
+          {% for m in months %}
+            <option value="{{ m }}" {% if selected_month == m %}selected{% endif %}>{{ m }}</option>
+          {% endfor %}
+        </select>
+      </div>
 
-            <h2>📈 Monthly Spending</h2>
+      <!-- Category Filter -->
+      <div>
+        <label for="category" class="form-label">Category</label>
+        <select id="category" name="category" class="form-select">
+          <option value="">All Categories</option>
+          {% for cat in categories %}
+            <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </div>
 
-            <div class="chart-box">
+      <!-- Type Filter -->
+      <div>
+        <label for="type" class="form-label">Type</label>
+        <select id="type" name="type" class="form-select">
+          <option value="">All Types</option>
+          <option value="expense" {% if selected_type == 'expense' %}selected{% endif %}>Expense (Outflow)</option>
+          <option value="income" {% if selected_type == 'income' %}selected{% endif %}>Income (Inflow)</option>
+        </select>
+      </div>
 
-                <canvas id="monthlyChart"></canvas>
+      <!-- Payment Method Filter -->
+      <div>
+        <label for="payment_method" class="form-label">Payment Mode</label>
+        <select id="payment_method" name="payment_method" class="form-select">
+          <option value="">All Modes</option>
+          <option value="UPI" {% if selected_payment == 'UPI' %}selected{% endif %}>UPI / QR</option>
+          <option value="Credit Card" {% if selected_payment == 'Credit Card' %}selected{% endif %}>Credit Card</option>
+          <option value="Debit Card" {% if selected_payment == 'Debit Card' %}selected{% endif %}>Debit Card</option>
+          <option value="Cash" {% if selected_payment == 'Cash' %}selected{% endif %}>Cash</option>
+          <option value="Net Banking" {% if selected_payment == 'Net Banking' %}selected{% endif %}>Net Banking</option>
+          <option value="Other" {% if selected_payment == 'Other' %}selected{% endif %}>Other</option>
+        </select>
+      </div>
 
-            </div>
+      <!-- Filter Buttons -->
+      <div class="filter-actions">
+        <button type="submit" class="btn btn-primary">Filter</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Clear</a>
+      </div>
+    </form>
+  </div>
 
-        </div>
-
+  <!-- Transactions Table Section -->
+  <div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+      <div>
+        <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--text-main);">
+          💳 Transaction Records
+        </h3>
+        <span style="font-size: 0.88rem; color: var(--text-muted);">
+          Showing {{ transactions|length }} result(s)
+        </span>
+      </div>
+      <a href="{{ url_for('add_expense') }}" class="btn btn-primary btn-sm">
+        + Add New
+      </a>
     </div>
 
-
-    <!-- CATEGORY ANALYSIS -->
-
-    <div class="section">
-
-        <h2>📂 Category Analysis</h2>
-
-        {% if category_analysis %}
-
-            <div class="table-wrapper">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Category</th>
-                            <th>Total Spent</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                    {% for item in category_analysis %}
-
-                        <tr>
-
-                            <td>
-                                {{ item.category }}
-                            </td>
-
-                            <td>
-                                ₹{{ "%.2f"|format(item.total) }}
-                            </td>
-
-                        </tr>
-
-                    {% endfor %}
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        {% else %}
-
-            <div class="empty">
-                No category data available.
-            </div>
-
-        {% endif %}
-
-    </div>
-
-
-    <!-- MONTHLY ANALYSIS -->
-
-    <div class="section">
-
-        <h2>📅 Monthly Analysis</h2>
-
-        {% if monthly_analysis %}
-
-            <div class="table-wrapper">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Month</th>
-                            <th>Total Spent</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                    {% for item in monthly_analysis %}
-
-                        <tr>
-
-                            <td>
-                                {{ item.month }}
-                            </td>
-
-                            <td>
-                                ₹{{ "%.2f"|format(item.total) }}
-                            </td>
-
-                        </tr>
-
-                    {% endfor %}
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        {% else %}
-
-            <div class="empty">
-                No monthly data available.
-            </div>
-
-        {% endif %}
-
-    </div>
-
-
-    <!-- EXPENSES -->
-
-    <div class="section">
-
-        <h2>💳 Your Expenses</h2>
-
-        {% if expenses %}
-
-            <div class="table-wrapper">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Date</th>
-                            <th>Category</th>
-                            <th>Description</th>
-                            <th>Amount</th>
-                            <th>Actions</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                    {% for expense in expenses %}
-
-                        <tr>
-
-                            <td>
-                                {{ expense["date"] }}
-                            </td>
-
-                            <td>
-                                {{ expense["category"] }}
-                            </td>
-
-                            <td>
-                                {{ expense["description"] or "-" }}
-                            </td>
-
-                            <td>
-                                ₹{{ "%.2f"|format(expense["amount"]) }}
-                            </td>
-
-                            <td>
-
-                                <div class="actions">
-
-                                    <a
-                                        href="{{ url_for(
-                                            'edit_expense',
-                                            expense_id=expense['id']
-                                        ) }}"
-                                        class="btn">
-                                        Edit
-                                    </a>
-
-
-                                    <form
-                                        method="POST"
-                                        action="{{ url_for(
-                                            'delete_expense',
-                                            expense_id=expense['id']
-                                        ) }}"
-                                        onsubmit="return confirm(
-                                            'Delete this expense?'
-                                        );">
-
-                                        <button
-                                            type="submit"
-                                            class="danger">
-                                            Delete
-                                        </button>
-
-                                    </form>
-
-                                </div>
-
-                            </td>
-
-                        </tr>
-
-                    {% endfor %}
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        {% else %}
-
-            <div class="empty">
-
-                No expenses found.
-
-                <br><br>
-
-                <a
-                    href="{{ url_for('add_expense') }}"
-                    class="btn">
-                    Add your first expense →
-                </a>
-
-            </div>
-
-        {% endif %}
-
-    </div>
+    {% if transactions %}
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Description</th>
+              <th>Payment Mode</th>
+              <th>Amount</th>
+              <th style="text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for tx in transactions %}
+            <tr>
+              <td><strong>{{ tx.date }}</strong></td>
+              <td>
+                {% if tx.type == 'income' %}
+                  <span class="badge badge-income">● Inflow</span>
+                {% else %}
+                  <span class="badge badge-expense">● Outflow</span>
+                {% endif %}
+              </td>
+              <td>
+                <span style="font-weight: 600;">{{ tx.category }}</span>
+              </td>
+              <td style="color: var(--text-muted); max-width: 250px;">
+                {{ tx.description or "-" }}
+              </td>
+              <td>
+                <span class="badge badge-neutral">{{ tx.payment_method or "Cash" }}</span>
+              </td>
+              <td>
+                <span style="font-weight: 800; {% if tx.type == 'income' %}color: var(--success);{% else %}color: var(--danger);{% endif %}">
+                  {% if tx.type == 'income' %}+{% else %}-{% endif %}{{ currency }}{{ "%.2f"|format(tx.amount) }}
+                </span>
+              </td>
+              <td style="text-align: right;">
+                <div style="display: inline-flex; gap: 6px;">
+                  <a href="{{ url_for('edit_expense', expense_id=tx.id) }}" class="btn btn-outline btn-sm">
+                    ✏️ Edit
+                  </a>
+                  <form method="POST" action="{{ url_for('delete_expense', expense_id=tx.id) }}" onsubmit="return confirm('Are you sure you want to delete this record?');" style="display: inline;">
+                    <button type="submit" class="btn btn-danger btn-sm">
+                      🗑️
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 45px 20px; color: var(--text-muted);">
+        <div style="font-size: 2.5rem; margin-bottom: 12px;">🔍</div>
+        <h4 style="color: var(--text-main); font-weight: 700; margin-bottom: 6px;">No transactions found</h4>
+        <p style="margin-bottom: 18px;">Try clearing filters or add your first expense or income.</p>
+        <a href="{{ url_for('add_expense') }}" class="btn btn-primary">
+          Record First Transaction →
+        </a>
+      </div>
+    {% endif %}
+  </div>
 
 </div>
+{% endblock %}
 
-
-<!-- CHART JAVASCRIPT -->
-
+{% block scripts %}
 <script>
+  // Chart.js Data
+  const categoryLabels = {{ category_labels | tojson }};
+  const categoryValues = {{ category_values | tojson }};
+  const categoryColors = {{ category_colors | tojson }};
 
-    const categoryLabels =
-        {{ category_labels | tojson }};
+  const monthlyLabels = {{ monthly_labels | tojson }};
+  const monthlyExpenses = {{ monthly_expenses | tojson }};
+  const monthlyIncomes = {{ monthly_incomes | tojson }};
 
-    const categoryValues =
-        {{ category_values | tojson }};
+  const paymentLabels = {{ payment_labels | tojson }};
+  const paymentValues = {{ payment_values | tojson }};
 
-    const monthlyLabels =
-        {{ monthly_labels | tojson }};
+  function getThemeTextColor() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? '#9ca3af' : '#64748b';
+  }
 
-    const monthlyValues =
-        {{ monthly_values | tojson }};
+  function getThemeGridColor() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? '#374151' : '#e2e8f0';
+  }
 
-
-    /*
-     * CATEGORY CHART
-     */
-
-    const categoryCanvas =
-        document.getElementById("categoryChart");
-
-    if (categoryCanvas) {
-
-        new Chart(
-            categoryCanvas,
-            {
-                type: "doughnut",
-
-                data: {
-                    labels: categoryLabels,
-
-                    datasets: [
-                        {
-                            label: "Spending",
-
-                            data: categoryValues
-                        }
-                    ]
-                },
-
-                options: {
-                    responsive: true,
-
-                    maintainAspectRatio: false
-                }
+  // 1. Category Chart
+  const categoryCtx = document.getElementById('categoryChart');
+  let categoryChart;
+  if (categoryCtx) {
+    categoryChart = new Chart(categoryCtx, {
+      type: 'doughnut',
+      data: {
+        labels: categoryLabels.length ? categoryLabels : ['No Expenses'],
+        datasets: [{
+          data: categoryValues.length ? categoryValues : [1],
+          backgroundColor: categoryColors.length ? categoryColors : ['#cbd5e1'],
+          borderWidth: 2,
+          borderColor: document.documentElement.getAttribute('data-theme') === 'dark' ? '#111827' : '#ffffff'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              color: getThemeTextColor(),
+              padding: 14,
+              boxWidth: 12
             }
-        );
-
-    }
-
-
-    /*
-     * MONTHLY CHART
-     */
-
-    const monthlyCanvas =
-        document.getElementById("monthlyChart");
-
-    if (monthlyCanvas) {
-
-        new Chart(
-            monthlyCanvas,
-            {
-                type: "bar",
-
-                data: {
-                    labels: monthlyLabels,
-
-                    datasets: [
-                        {
-                            label: "Monthly Spending",
-
-                            data: monthlyValues
-                        }
-                    ]
-                },
-
-                options: {
-                    responsive: true,
-
-                    maintainAspectRatio: false,
-
-                    scales: {
-                        y: {
-                            beginAtZero: true
-                        }
-                    }
-                }
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                if (!categoryValues.length) return ' No data';
+                let total = categoryValues.reduce((a, b) => a + b, 0);
+                let val = context.raw || 0;
+                let pct = total > 0 ? ((val / total) * 100).toFixed(1) : 0;
+                return ` ${context.label}: {{ currency }}${val.toLocaleString()} (${pct}%)`;
+              }
             }
-        );
+          }
+        }
+      }
+    });
+  }
 
+  // 2. Payment Method Chart
+  const paymentCtx = document.getElementById('paymentChart');
+  let paymentChart;
+  if (paymentCtx) {
+    const paymentPalette = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#64748b'];
+    paymentChart = new Chart(paymentCtx, {
+      type: 'doughnut',
+      data: {
+        labels: paymentLabels.length ? paymentLabels : ['No Data'],
+        datasets: [{
+          data: paymentValues.length ? paymentValues : [1],
+          backgroundColor: paymentLabels.length ? paymentPalette.slice(0, paymentLabels.length) : ['#cbd5e1'],
+          borderWidth: 2,
+          borderColor: document.documentElement.getAttribute('data-theme') === 'dark' ? '#111827' : '#ffffff'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              color: getThemeTextColor(),
+              padding: 14,
+              boxWidth: 12
+            }
+          }
+        }
+      }
+    });
+  }
+
+  // 3. Monthly Inflow vs Outflow Chart
+  const monthlyCtx = document.getElementById('monthlyChart');
+  let monthlyChart;
+  if (monthlyCtx) {
+    monthlyChart = new Chart(monthlyCtx, {
+      type: 'bar',
+      data: {
+        labels: monthlyLabels.length ? monthlyLabels : ['Current'],
+        datasets: [
+          {
+            label: 'Income (Inflow)',
+            data: monthlyIncomes.length ? monthlyIncomes : [0],
+            backgroundColor: '#10b981',
+            borderRadius: 6
+          },
+          {
+            label: 'Expenses (Outflow)',
+            data: monthlyExpenses.length ? monthlyExpenses : [0],
+            backgroundColor: '#ef4444',
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            grid: { color: getThemeGridColor() },
+            ticks: { color: getThemeTextColor() }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: getThemeGridColor() },
+            ticks: {
+              color: getThemeTextColor(),
+              callback: function(val) { return '{{ currency }}' + val.toLocaleString(); }
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: { color: getThemeTextColor(), boxWidth: 14 }
+          }
+        }
+      }
+    });
+  }
+
+  // Update chart colors on theme change
+  window.addEventListener('themechange', () => {
+    const textColor = getThemeTextColor();
+    const gridColor = getThemeGridColor();
+
+    if (monthlyChart) {
+      monthlyChart.options.scales.x.ticks.color = textColor;
+      monthlyChart.options.scales.x.grid.color = gridColor;
+      monthlyChart.options.scales.y.ticks.color = textColor;
+      monthlyChart.options.scales.y.grid.color = gridColor;
+      monthlyChart.options.plugins.legend.labels.color = textColor;
+      monthlyChart.update();
     }
-
+    if (categoryChart) {
+      categoryChart.options.plugins.legend.labels.color = textColor;
+      categoryChart.update();
+    }
+    if (paymentChart) {
+      paymentChart.options.plugins.legend.labels.color = textColor;
+      paymentChart.update();
+    }
+  });
 </script>
-
-</body>
-</html>
+{% endblock %}

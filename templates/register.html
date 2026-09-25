@@ -1,312 +1,101 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Register - Smart Expense Manager</title>
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #1f2937;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 460px;
-            padding: 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 35px;
-            border-radius: 14px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-        }
-
-        .logo {
-            text-align: center;
-            font-size: 45px;
-            margin-bottom: 10px;
-        }
-
-        h1 {
-            text-align: center;
-            margin: 0;
-            color: #111827;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #6b7280;
-            margin: 10px 0 30px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 7px;
-        }
-
-        input {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 15px;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: #2563eb;
-        }
-
-        .btn {
-            width: 100%;
-            padding: 13px;
-            border: none;
-            border-radius: 8px;
-            background: #2563eb;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            background: #1d4ed8;
-        }
-
-        .error {
-            background: #fee2e2;
-            color: #991b1b;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .success {
-            background: #dcfce7;
-            color: #166534;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .login-link {
-            text-align: center;
-            margin-top: 22px;
-            color: #6b7280;
-        }
-
-        .login-link a {
-            color: #2563eb;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .login-link a:hover {
-            text-decoration: underline;
-        }
-
-        .password-note {
-            font-size: 13px;
-            color: #6b7280;
-            margin-top: 6px;
-        }
-
-    </style>
-
-</head>
-
-
-<body>
-
-
-<div class="container">
-
-    <div class="card">
-
-
-        <div class="logo">
-            💰
-        </div>
-
-
-        <h1>
-            Create Account
-        </h1>
-
-
-        <p class="subtitle">
-            Start managing your expenses today
-        </p>
-
-
-        {% if error %}
-
-        <div class="error">
-            {{ error }}
-        </div>
-
-        {% endif %}
-
-
-        {% with messages = get_flashed_messages() %}
-
-            {% if messages %}
-
-                {% for message in messages %}
-
-                <div class="success">
-                    {{ message }}
-                </div>
-
-                {% endfor %}
-
-            {% endif %}
-
-        {% endwith %}
-
-
-        <form
-            method="POST"
-            action="/register"
-        >
-
-
-            <!-- NAME -->
-
-            <div class="form-group">
-
-                <label for="name">
-                    Full Name
-                </label>
-
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    placeholder="Enter your full name"
-                    required
-                    autofocus
-                >
-
-            </div>
-
-
-            <!-- EMAIL -->
-
-            <div class="form-group">
-
-                <label for="email">
-                    Email
-                </label>
-
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    required
-                >
-
-            </div>
-
-
-            <!-- PASSWORD -->
-
-            <div class="form-group">
-
-                <label for="password">
-                    Password
-                </label>
-
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Create a password"
-                    minlength="4"
-                    required
-                >
-
-                <div class="password-note">
-                    Password must contain at least 4 characters.
-                </div>
-
-            </div>
-
-
-            <!-- CONFIRM PASSWORD -->
-
-            <div class="form-group">
-
-                <label for="confirm_password">
-                    Confirm Password
-                </label>
-
-                <input
-                    type="password"
-                    id="confirm_password"
-                    name="confirm_password"
-                    placeholder="Enter your password again"
-                    minlength="4"
-                    required
-                >
-
-            </div>
-
-
-            <button
-                type="submit"
-                class="btn"
-            >
-                Create Account
-            </button>
-
-
-        </form>
-
-
-        <div class="login-link">
-
-            Already have an account?
-
-            <a href="/login">
-                Login
-            </a>
-
-        </div>
-
-
+{% extends "base.html" %}
+
+{% block title %}Create Account — Smart Expense Manager{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 500px; margin: 50px auto 40px;">
+  <div class="card" style="padding: 36px 30px;">
+    <div style="text-align: center; margin-bottom: 24px;">
+      <div style="font-size: 2.8rem; margin-bottom: 8px;">✨</div>
+      <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">Create Your Account</h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem;">Start mastering your personal cash flow today</p>
     </div>
 
+    <form method="POST" action="{{ url_for('register') }}">
+      <div class="form-group">
+        <label for="name" class="form-label">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          class="form-control"
+          placeholder="e.g. Bharath Reddy"
+          required
+          autofocus
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="form-control"
+          placeholder="name@example.com"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="currency" class="form-label">Default Currency Symbol</label>
+        <select id="currency" name="currency" class="form-select">
+          <option value="₹" selected>₹ — Indian Rupee (INR)</option>
+          <option value="$">$ — US Dollar (USD)</option>
+          <option value="€">€ — Euro (EUR)</option>
+          <option value="£">£ — British Pound (GBP)</option>
+          <option value="¥">¥ — Japanese Yen (JPY)</option>
+          <option value="C$">C$ — Canadian Dollar (CAD)</option>
+          <option value="A$">A$ — Australian Dollar (AUD)</option>
+          <option value="AED">AED — UAE Dirham</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Password (min. 4 characters)</label>
+        <div style="position: relative;">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            placeholder="••••••••"
+            minlength="4"
+            required
+          >
+          <button
+            type="button"
+            onclick="togglePasswordVisibility('password', this)"
+            style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1rem;"
+            aria-label="Toggle password"
+          >
+            👁️
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; margin-top: 10px; font-size: 1rem;">
+        Register Account →
+      </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-color); font-size: 0.9rem; color: var(--text-muted);">
+      Already have an account?
+      <a href="{{ url_for('login') }}" style="color: var(--primary); font-weight: 700;">Log in here</a>
+    </div>
+  </div>
 </div>
 
-
-</body>
-
-</html>
+<script>
+  function togglePasswordVisibility(inputId, btn) {
+    const input = document.getElementById(inputId);
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = '🙈';
+    } else {
+      input.type = 'password';
+      btn.textContent = '👁️';
+    }
+  }
+</script>
+{% endblock %}

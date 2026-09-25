@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Account Settings — Smart Expense Manager{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 720px; margin: 40px auto 60px;">
+  <div style="margin-bottom: 24px;">
+    <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px;">
+      ⚙️ Account & Preferences
+    </h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">
+      Customize your display name, preferred currency, and manage security settings.
+    </p>
+  </div>
+
+  <!-- Profile & Currency Settings -->
+  <div class="card" style="margin-bottom: 24px; padding: 28px;">
+    <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--text-main); margin-bottom: 18px;">
+      👤 Profile & Currency
+    </h3>
+
+    <form method="POST" action="{{ url_for('settings') }}">
+      <input type="hidden" name="action" value="profile">
+
+      <div class="form-group">
+        <label for="name" class="form-label">Display Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          class="form-control"
+          value="{{ user.name }}"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address (Account Identifier)</label>
+        <input
+          type="email"
+          id="email"
+          class="form-control"
+          value="{{ user.email }}"
+          disabled
+          style="background-color: var(--bg-surface-subtle); cursor: not-allowed;"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="currency" class="form-label">Primary Currency Symbol</label>
+        <select id="currency" name="currency" class="form-select">
+          <option value="₹" {% if user.currency == '₹' %}selected{% endif %}>₹ — Indian Rupee (INR)</option>
+          <option value="$" {% if user.currency == '$' %}selected{% endif %}>$ — US Dollar (USD)</option>
+          <option value="€" {% if user.currency == '€' %}selected{% endif %}>€ — Euro (EUR)</option>
+          <option value="£" {% if user.currency == '£' %}selected{% endif %}>£ — British Pound (GBP)</option>
+          <option value="¥" {% if user.currency == '¥' %}selected{% endif %}>¥ — Japanese Yen (JPY)</option>
+          <option value="C$" {% if user.currency == 'C$' %}selected{% endif %}>C$ — Canadian Dollar (CAD)</option>
+          <option value="A$" {% if user.currency == 'A$' %}selected{% endif %}>A$ — Australian Dollar (AUD)</option>
+          <option value="AED" {% if user.currency == 'AED' %}selected{% endif %}>AED — UAE Dirham</option>
+        </select>
+        <small style="color: var(--text-muted); font-size: 0.82rem; margin-top: 4px; display: block;">
+          This currency symbol will be displayed throughout your dashboard, reports, and exports.
+        </small>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="margin-top: 6px;">
+        💾 Save Profile Changes
+      </button>
+    </form>
+  </div>
+
+  <!-- Security & Password Card -->
+  <div class="card" style="padding: 28px;">
+    <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--text-main); margin-bottom: 18px;">
+      🔒 Update Password
+    </h3>
+
+    <form method="POST" action="{{ url_for('settings') }}">
+      <input type="hidden" name="action" value="password">
+
+      <div class="form-group">
+        <label for="current_password" class="form-label">Current Password</label>
+        <input
+          type="password"
+          id="current_password"
+          name="current_password"
+          class="form-control"
+          placeholder="••••••••"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="new_password" class="form-label">New Password (min. 4 characters)</label>
+        <input
+          type="password"
+          id="new_password"
+          name="new_password"
+          class="form-control"
+          placeholder="••••••••"
+          minlength="4"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="confirm_password" class="form-label">Confirm New Password</label>
+        <input
+          type="password"
+          id="confirm_password"
+          name="confirm_password"
+          class="form-control"
+          placeholder="••••••••"
+          minlength="4"
+          required
+        >
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="margin-top: 6px;">
+        🔑 Update Password
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}
